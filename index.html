@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#1A1411">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%2343301F'/><path d='M10 9v14M22 9v14M10 16h12' stroke='%23F6A03D' stroke-width='3.4' stroke-linecap='round'/></svg>">
-<link rel="stylesheet" href="assets/css/styles.css?v=202610221600">
+<link rel="stylesheet" href="assets/css/styles.css?v=202612251300">
 </head>
 <!-- The airlock is the face the page opens on, so the markup says so: without
      it the first paint is the map, and the switch to the airlock then plays as a
@@ -60,8 +60,7 @@
   <div class="topbar-right">
     <button class="pill" id="devBtn" type="button" aria-expanded="false" aria-controls="devices"
             data-i18n="projectsHardware" data-box></button>
-    <button class="pill theme-btn" type="button" data-theme-toggle
-            aria-label="Switch between light and dark" data-box></button>
+    <button class="pill theme-btn" type="button" data-theme-toggle data-box></button>
     <div class="lang-pick" data-site-lang>
       <button class="pill lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false" data-box></button>
       <ul class="lang-menu" role="listbox" hidden>
@@ -99,8 +98,8 @@
 <!-- The side of the screen is the way across. The arrow is what says so: it
      stands on the edge you can press, between the switch above it and the
      credits below, and only the one pointing somewhere is up. -->
-<button class="edge edge-right" id="edgeRight" type="button" data-i18n-label="projectsHardware">&gt;</button>
-<button class="edge edge-left" id="edgeLeft" type="button" data-i18n-label="home">&lt;</button>
+<button class="edge edge-right" id="edgeRight" type="button" data-i18n-label="projectsHardware"><span class="tip tip-mark"></span></button>
+<button class="edge edge-left" id="edgeLeft" type="button" data-i18n-label="home"><span class="tip tip-back"></span></button>
 
 <!-- The signature holds the bottom-left of both faces, and it is the way to the
      owner's own page - the same address the hub in the middle of the map opens. -->
@@ -109,13 +108,14 @@
      rel="noopener" data-box="Hero Dev"></a></h1>
 </div>
 
-<!-- The CV holds the bottom-right corner of the projects' face, the way the
-     signature holds the bottom-left: it opens the CVs in a viewer of their own. -->
-<div class="cv-corner">
-  <button class="pill" id="cvBtn" type="button" data-box="CV" aria-label="CV"></button>
+<!-- Support holds the bottom-right corner of the projects' face, the way the
+     signature holds the bottom-left. -->
+<div class="support-corner">
+  <a class="pill" href="https://buymeacoffee.com/hero999" target="_blank" rel="noopener"
+     data-i18n="support" data-box></a>
 </div>
 
-<script src="assets/js/details.js?v=202610221600"></script>
-<script src="assets/js/app.js?v=202610221600"></script>
+<script src="assets/js/details.js?v=202612251300"></script>
+<script src="assets/js/app.js?v=202612251300"></script>
 </body>
 </html>

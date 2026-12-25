@@ -22,15 +22,27 @@ const GH = (repo) => `https://github.com/${OWNER}/${repo}`;
    Course work and other one-off repositories do not belong here - only projects. */
 const BRANCHES = [
   {
-    id: 'cat', title: 'Warsaw Cat Sitting',
-    desc: 'dCat',
-    repo: 'warsaw-cat-sitting', lang: 'HTML', private: true,
-    live: 'https://warsaw-cat-sitting.vercel.app',
-  },
-  {
     id: 'claw', title: 'ClaWus',
     desc: 'dClaw',
-    repo: 'ClaWus-Claude-Usage-Widget', lang: 'Desktop', private: true,
+    repo: 'ClaWus-AI-Usage-Widget', lang: 'Desktop', private: false,
+    live: 'https://hero-999-dev.github.io/ClaWus-AI-Usage-Widget/',
+  },
+  {
+    id: 'rubik', title: 'Rubik Cube Solver',
+    desc: 'dRubik',
+    repo: 'rubik-cube-solver', lang: 'Web', private: false,
+    live: 'https://hero-999-dev.github.io/rubik-cube-solver/',
+  },
+  {
+    id: 'rom', title: 'RomRedux',
+    desc: 'dRom',
+    repo: 'RomRedux', lang: 'Desktop', private: false,
+    live: 'https://hero-999-dev.github.io/RomRedux/',
+  },
+  {
+    id: 'herogo', title: 'HeroGo',
+    desc: 'dGo',
+    repo: 'HeroGo', lang: 'Desktop', private: false,
   },
   {
     id: 'split', title: 'SplitExec',
@@ -103,7 +115,7 @@ const BRANCHES = [
 const COLUMNS = {
   wide: [
     [['self'], ['pomo'], ['cube', 'lea'], ['nebula', 'orch']],
-    [['self', 'nebula'], ['pomo', 'lea'], ['cube', 'orch']],
+    [['self'], ['pomo', 'lea'], ['cube', 'nebula', 'orch']],
   ],
   narrow: [['self', 'cube', 'nebula'], ['pomo', 'lea', 'orch']],
 };
@@ -117,6 +129,26 @@ const SELF = {
   repo: 'Hero-999-Dev-Constellation', lang: 'JavaScript', private: false,
 };
 
+/* ----------------------------------------------------------------- arrows */
+
+/* An arrow is a cell of the grid like any other, but not a letter: a `v` sits
+   low, a `^` sits high and neither meets the run it ends. Each is one private
+   character while the text is laid out, and inkText() swaps it for a span one
+   cell wide that the stylesheet draws (.tip). */
+const TIP = { up: '\uE000', down: '\uE001', left: '\uE002', right: '\uE003', caret: '\uE004', mark: '\uE005' };
+const TIP_NAME = Object.fromEntries(Object.entries(TIP).map(([name, ch]) => [ch, name]));
+
+function inkText(el, text) {
+  el.textContent = '';
+  for (const part of text.split(/([\uE000-\uE005])/)) {
+    if (!part) continue;
+    if (!TIP_NAME[part]) { el.append(part); continue; }
+    const tip = document.createElement('span');
+    tip.className = 'tip tip-' + TIP_NAME[part];
+    el.append(tip);
+  }
+}
+
 /* --------------------------------------------------------------- language */
 
 /* Four locales, one flat table. Repository names, the Pixel Pomo label and
@@ -125,7 +157,6 @@ const SELF = {
 const I18N = {
   en: {
     onGithub: 'On GitHub', openLive: 'Open the site', close: 'Close',
-    cvAi: 'AI Internship', cvIntern: 'Internship', cvTr: 'Internship (TR)', cvMaster: 'Full CV', cvDownload: 'Download',
     inspiration: 'Inspiration',
     home: 'Home', projectsHardware: 'Projects & Hardware',
     projects: 'Projects',
@@ -136,53 +167,59 @@ const I18N = {
     vibecoded: 'This project is vibecoded by using Opus 5',
     dPomo: 'Pixel-art Pomodoro timer.', dWeb: 'Runs in the browser.',
     dKit: 'Editor for its sprites.', dCube: 'Fifteen tools for YouTube.',
-    dCat: 'Cat sitting in Warsaw.', dSplit: 'Splits video for Discord.',
-    dClaw: 'When to use Claude.', dLea: 'A hook for Claude Code.',
+    dSplit: 'Splits video for Discord.',
+    dClaw: 'Your AI limits, by the clock.',
+    dRubik: 'Solves 70 twisty puzzles.', dRom: 'Frees disk space in place.',
+    dGo: 'Light control for Legion Go.', support: 'Support the dev',
+    dLea: 'A hook for Claude Code.',
     dDevKit: 'Its art, in the real garden.', dDocs: 'Docs, behind a password.',
     dNebula: 'Calm notes, a real editor.', dOrch: 'One workspace for AI CLIs.',
     dSelf: 'A map of every repository.',
   },
   tr: {
     onGithub: "GitHub'da", openLive: 'Siteyi aç', close: 'Kapat',
-    cvAi: 'YZ Stajı', cvIntern: 'Staj (EN)', cvTr: 'Staj (TR)', cvMaster: 'Tam CV', cvDownload: 'İndir',
     inspiration: 'İlham',
     home: 'Ana sayfa', projectsHardware: 'Projeler & Donanım',
     projects: 'Projeler',
     hardware: 'Donanım', black: 'Siyah', white: 'Beyaz', dark: 'Koyu', light: 'Açık',
-    private: 'Özel', public: 'Herkese açık', live: 'Canlı',   // not 'Açık' - that is the light theme
+    private: 'Özel', public: 'Genel', live: 'Canlı',   // not 'Açık' - that is the light theme
     Extension: 'Eklenti', Desktop: 'Masaüstü',
     handheld: 'Avuç içi', phone: 'Telefon', integrated: 'tümleşik',
     vibecoded: 'Bu proje Opus 5 ile vibecode edildi',
     dPomo: 'Piksel Pomodoro sayacı.', dWeb: 'Tarayıcıda çalışır.',
     dKit: "Sprite'ları için editör.", dCube: 'YouTube için on beş araç.',
-    dCat: "Varşova'da kedi bakımı.", dSplit: 'Videoyu Discord için böler.',
-    dClaw: 'Claude ne zaman uygun.', dLea: 'Claude Code için hook.',
+    dSplit: 'Videoyu Discord için böler.',
+    dClaw: 'AI limitlerin saatin yanında.',
+    dRubik: '70 zekâ küpünü çözer.', dRom: 'Diskte yerinde yer açar.',
+    dGo: 'Legion Go için hafif kontrol.', support: 'Geliştiriciyi destekle',
+    dLea: 'Claude Code için hook.',
     dDevKit: 'Çizimleri oyunda önizler.', dDocs: 'Şifreli dokümantasyon.',
     dNebula: 'Sakin notlar, gerçek editör.', dOrch: "AI CLI'ları için tek alan.",
     dSelf: "Her repo'nun haritası.",
   },
   pl: {
     onGithub: 'Na GitHubie', openLive: 'Otwórz stronę', close: 'Zamknij',
-    cvAi: 'Staż AI', cvIntern: 'Staż', cvTr: 'Staż (TR)', cvMaster: 'Pełne CV', cvDownload: 'Pobierz',
     inspiration: 'Inspiracje',
     home: 'Strona główna', projectsHardware: 'Projekty i sprzęt',
     projects: 'Projekty',
     hardware: 'Sprzęt', black: 'Czarny', white: 'Biały', dark: 'Ciemny', light: 'Jasny',
-    private: 'Prywatne', public: 'Publiczne', live: 'Na żywo',
+    private: 'Prywatne', public: 'Publiczne', live: 'Live',
     Extension: 'Rozszerzenie', Desktop: 'Desktop',
     handheld: 'Konsola przenośna', phone: 'Telefon', integrated: 'zintegrowana',
     vibecoded: 'Ten projekt powstał w vibecodingu z Opus 5',
     dPomo: 'Pikselowe Pomodoro.', dWeb: 'Działa w przeglądarce.',
     dKit: "Edytor jego sprite'ów.", dCube: '15 narzędzi do YouTube.',
-    dCat: 'Opieka nad kotami.', dSplit: 'Dzieli wideo pod Discorda.',
-    dClaw: 'Kiedy używać Claude.', dLea: 'Hook do Claude Code.',
+    dSplit: 'Dzieli wideo pod Discorda.',
+    dClaw: 'Limity AI obok zegara.',
+    dRubik: 'Rozwiązuje 70 łamigłówek.', dRom: 'Zwalnia miejsce na dysku.',
+    dGo: 'Lekki panel dla Legion Go.', support: 'Wesprzyj twórcę',
+    dLea: 'Hook do Claude Code.',
     dDevKit: 'Grafika w prawdziwym ogrodzie.', dDocs: 'Dokumentacja za hasłem.',
     dNebula: 'Spokojne notatki, edytor.', dOrch: 'Jedno miejsce na AI CLI.',
     dSelf: 'Mapa wszystkich repozytoriów.',
   },
   de: {
     onGithub: 'Auf GitHub', openLive: 'Seite öffnen', close: 'Schließen',
-    cvAi: 'KI-Praktikum', cvIntern: 'Praktikum', cvTr: 'Praktikum (TR)', cvMaster: 'Voller Lebenslauf', cvDownload: 'Herunterladen',
     inspiration: 'Inspiration',
     home: 'Startseite', projectsHardware: 'Projekte & Hardware',
     projects: 'Projekte',
@@ -193,12 +230,22 @@ const I18N = {
     vibecoded: 'Dieses Projekt wurde mit Opus 5 vibecoded',
     dPomo: 'Pixel-Art-Pomodoro-Timer.', dWeb: 'Läuft im Browser.',
     dKit: 'Editor für seine Sprites.', dCube: '15 Werkzeuge für YouTube.',
-    dCat: 'Katzenbetreuung, Warschau.', dSplit: 'Teilt Videos für Discord.',
-    dClaw: 'Wann man Claude nutzt.', dLea: 'Ein Hook für Claude Code.',
+    dSplit: 'Teilt Videos für Discord.',
+    dClaw: 'KI-Limits neben der Uhr.',
+    dRubik: 'Löst 70 Drehpuzzles.', dRom: 'Schafft Platz auf der Platte.',
+    dGo: 'Schlanke Legion-Go-Zentrale.', support: 'Entwickler unterstützen',
+    dLea: 'Ein Hook für Claude Code.',
     dDevKit: 'Grafik im echten Garten.', dDocs: 'Doku hinter Passwort.',
     dNebula: 'Ruhige Notizen mit Editor.', dOrch: 'Ein Ort für KI-CLIs.',
     dSelf: 'Karte aller Repositorys.',
   },
+};
+
+/* A browser told to block site data throws on the very mention of localStorage,
+   and that took the whole page down with it. The choice is then just not kept. */
+const store = {
+  get(key) { try { return localStorage.getItem(key); } catch { return null; } },
+  set(key, value) { try { localStorage.setItem(key, value); } catch { /* not kept */ } },
 };
 
 let LANG = 'en';
@@ -206,7 +253,7 @@ const t = (key) => (I18N[LANG] && I18N[LANG][key]) || I18N.en[key] || key;
 
 function applyLang(code) {
   LANG = I18N[code] ? code : 'en';
-  localStorage.setItem('hdh-lang', LANG);
+  store.set('hdh-lang', LANG);
   document.documentElement.lang = LANG;
   for (const el of document.querySelectorAll('[data-i18n]')) el.textContent = t(el.dataset.i18n);
   for (const pick of document.querySelectorAll('[data-site-lang]')) {
@@ -238,7 +285,7 @@ function shutMenu(menu) {
 }
 
 function initLang() {
-  const saved = localStorage.getItem('hdh-lang');
+  const saved = store.get('hdh-lang');
   const guess = (navigator.language || 'en').slice(0, 2).toLowerCase();
   applyLang(I18N[saved] ? saved : (I18N[guess] ? guess : 'en'));
   /* A native <select> hands its drop-down to the platform - grey list, system
@@ -262,10 +309,31 @@ function initLang() {
     for (const opt of menu.querySelectorAll('[data-lang]')) {
       opt.addEventListener('click', () => { applyLang(opt.dataset.lang); close(); });
     }
+    // The list by keyboard: arrows walk it, Enter or Space takes one.
+    const opts = [...menu.querySelectorAll('[data-lang]')];
+    pick.addEventListener('keydown', (event) => {
+      const shown = !menu.hidden && menu.classList.contains('in');
+      const at = opts.indexOf(document.activeElement);
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        if (!shown) btn.click();
+        const step = event.key === 'ArrowDown' ? 1 : -1;
+        const from = at < 0 ? opts.findIndex((o) => o.dataset.lang === LANG) - step : at;
+        opts[(from + step + opts.length) % opts.length].focus();
+      } else if (at >= 0 && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault();
+        opts[at].click();
+        btn.focus();
+      } else if (event.key === 'Tab' && shown) close();
+    });
     document.addEventListener('click', (event) => {
       if (!pick.contains(event.target)) close();
     });
-    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') close(); });
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || btn.getAttribute('aria-expanded') !== 'true') return;
+      if (menu.contains(document.activeElement)) btn.focus();
+      close();
+    });
   }
 }
 
@@ -286,7 +354,7 @@ function applyTheme(mode) {
   const root = document.documentElement;
   root.dataset.theme = THEME === 'light' || THEME === 'white' ? 'light' : 'dark';
   if (THEME === 'black' || THEME === 'white') root.dataset.mono = ''; else delete root.dataset.mono;
-  localStorage.setItem('hdh-theme', THEME);
+  store.set('hdh-theme', THEME);
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_GROUND[THEME]);
   paintChrome();
 }
@@ -313,7 +381,7 @@ function chromeLabel(el) {
     const chosen = pick?.querySelector('[data-lang="' + LANG + '"]');
     const wide = names.reduce((n, t) => Math.max(n, t.length), 0);
     // Padded to the longest name, so the list below can never be the wider box.
-    return (chosen ? langName(chosen) : LANG).padEnd(wide) + ' v';
+    return (chosen ? langName(chosen) : LANG).padEnd(wide) + ' ' + TIP.caret;
   }
   return el.dataset.i18n ? t(el.dataset.i18n) : (el.dataset.box || '');
 }
@@ -335,8 +403,8 @@ function paintLangMenu() {
     const rule = '-'.repeat(wide + 2);
     for (const old of menu.querySelectorAll('.lang-rule')) old.remove();
     for (const li of items) {
-      const mark = li.getAttribute('aria-selected') === 'true' ? '> ' : '  ';
-      li.textContent = '| ' + (mark + langName(li)).padEnd(wide) + ' |';
+      const mark = li.getAttribute('aria-selected') === 'true' ? TIP.mark + ' ' : '  ';
+      inkText(li, '| ' + (mark + langName(li)).padEnd(wide) + ' |');
     }
     const edge = (text) => {
       const li = document.createElement('li');
@@ -356,7 +424,9 @@ function paintChrome() {
   }
   for (const el of document.querySelectorAll('[data-box]')) {
     const label = chromeLabel(el);
-    el.textContent = asciiBox([label], label.length + 2);
+    inkText(el, asciiBox([label], label.length + 2));
+    // Read out as its word, not as the dashes and dots drawn round it.
+    el.setAttribute('aria-label', label.replace(/[\uE000-\uE005]/g, '').trim());
   }
   fitBar();
 }
@@ -448,7 +518,7 @@ function barCells(code) {
 }
 
 function initTheme() {
-  const saved = localStorage.getItem('hdh-theme');
+  const saved = store.get('hdh-theme');
   // Dark unless the visitor has said otherwise - most people prefer it, and the
   // planet burns against the black better than it sits on the amber.
   applyTheme(THEMES.includes(saved) ? saved : 'dark');
@@ -515,12 +585,15 @@ function gridFor(pre) {
         const step = to.c > from.c ? 1 : -1;
         for (let c = from.c; c !== to.c + step; c += step) put(c, from.r, '-');
       }
-      if (i) put(from.c, from.r, '+');
+      // A corner only where the run turns: a jog that rounds away to nothing
+      // left a `+` standing in the middle of a straight upright.
+      const back = pts[i - 1];
+      if (i && (back.c === from.c) !== (from.c === to.c)) put(from.c, from.r, '+', true);
     }
     // Heads point the way the last (or first) segment runs.
     const head = (at, from) => {
-      if (at.c === from.c) put(at.c, at.r, at.r > from.r ? 'v' : '^', true);
-      else put(at.c, at.r, at.c > from.c ? '>' : '<', true);
+      if (at.c === from.c) put(at.c, at.r, at.r > from.r ? TIP.down : TIP.up, true);
+      else put(at.c, at.r, at.c > from.c ? TIP.right : TIP.left, true);
     };
     if (opts.head && pts.length > 1) head(pts[pts.length - 1], pts[pts.length - 2]);
     if (opts.head2 && pts.length > 1) head(pts[0], pts[1]);
@@ -547,7 +620,7 @@ function gridFor(pre) {
     return at;
   };
 
-  const flush = () => { pre.textContent = cells.map((r) => r.join('').replace(/\s+$/, '')).join('\n'); };
+  const flush = () => inkText(pre, cells.map((r) => r.join('').replace(/\s+$/, '')).join('\n'));
   return { cols, rows, cw, ch: chh, put, run, box, label, flush };
 }
 
@@ -632,7 +705,7 @@ function asciiBox(lines, cols, { rows = 0, rule = '-' } = {}) {
 
 /* ------------------------------------------------------------------ nodes */
 
-const NODE_COLS = 30, NODE_ROWS = 6;   // inside the frame, in characters
+const NODE_COLS = 30, NODE_ROWS = 5;   // inside the frame, in characters
 
 /* Fills a node body. Used by both renderers, so a card looks the same in the
    map and in the list. */
@@ -669,6 +742,7 @@ function makeNode(item, extraClass) {
     });
   }
   fillNode(el, item);
+  el.setAttribute('aria-label', item.title + (item.desc ? ' - ' + t(item.desc) : ''));
   return el;
 }
 
@@ -770,9 +844,6 @@ function fitMap() {
   // the type, so one pass lands it. Each arrangement is measured the same way
   // and the one that comes out biggest is kept.
   mapEl.style.setProperty('--card-fs', CARD_FS + 'px');
-  // Back to the stylesheet's margin for the measuring; paintMap() lines it up again.
-  const first = block.querySelector('.map-single-first');
-  if (first) first.style.marginTop = '';
   const cell = cellSize(linesEl);
   if (!cell || !mapUnits) return;
   let best = null;
@@ -796,7 +867,7 @@ function fitMap() {
 }
 
 /* Cells of clear space between the outer frame and the cards it holds. */
-const MAP_PAD = 4;
+const MAP_PAD = 5;
 /* The band the outer frame stands in, worked out by fitMap(). */
 let frameBand = null;
 
@@ -808,7 +879,6 @@ function redrawLines() {
      Routes are gathered and drawn in one pass at the end, because they share a
      grid and cannot be written one at a time. */
   const asciiRoutes = new Map();
-  const CLEAR = 2;
   for (const edge of EDGES) {
     if (!edge.ascii) continue;
     const host = edge.host;
@@ -861,9 +931,10 @@ function redrawLines() {
          rather than running down through the box. */
       const up = b.cy < a.cy;
       const start = { x: a.cx, y: up ? above(a.t) : below(a.b) };
-      const legX = Math.max(a.cx, b.r + CLEAR * 3);
+      // Three cells at least: the head, a dash and the corner.
+      const legX = Math.max(a.cx, b.r + cw * 3);
       const door = { x: rightOf(b.r), y: b.cy };
-      if (legX > a.cx + 1) {
+      if (legX > a.cx + cw / 2) {
         const band = (start.y + (up ? b.b : b.t)) / 2;
         points = [start, { x: a.cx, y: band }, { x: legX, y: band },
                   { x: legX, y: b.cy }, door];
@@ -930,10 +1001,22 @@ function paintMap() {
   if (!g) return;
   /* The groups' frames are a layer of their own, so they can fade with the cards
      when a card opens up while the outer frame - the one the open card fills -
-     stays where it is. Same box and type as the outer one, so the same grid. */
+     stays where it is. Set in the cards' own type and slid by the part of a cell
+     the first card stands off the map's corner, so its grid IS the cards' grid
+     and every frame clears its cards by the same whole cells on all four sides. */
   const groupsEl = document.getElementById('mapGroups');
+  const lead = mapEl.querySelector('.map-cols .node');
+  const gc = cellSize(groupsEl);
+  let offX = 0, offY = 0;
+  if (groupsEl && lead && gc) {
+    const q = lead.getBoundingClientRect();
+    const part = (v, step) => ((v % step) + step) % step - step;
+    offX = part(q.left - box.left, gc.cw);
+    offY = part(q.top - box.top, gc.ch);
+    groupsEl.style.left = offX + 'px';
+    groupsEl.style.top = offY + 'px';
+  }
   const gg = (groupsEl && gridFor(groupsEl)) || g;
-  let groupTop = null;     // the row the highest group frame's top rule is in
 
   // Where an element sits inside the map, in the map's own pixels.
   const local = (el) => {
@@ -950,8 +1033,11 @@ function paintMap() {
     }
     if (!Number.isFinite(l)) continue;
     const grid = ring.full ? g : gg;
-    const padX = ring.pad * g.cw, padY = ring.pad * g.ch;
-    let top = t - padY, bottom = b + padY;
+    const dx = grid === g ? 0 : offX, dy = grid === g ? 0 : offY;
+    const padX = ring.pad * grid.cw, padY = ring.pad * grid.ch;
+    // A cell less on the far sides: a corner names the cell it is drawn IN, and
+    // that cell already stands past the card.
+    let top = t - padY, bottom = b + padY - grid.ch;
     if (ring.full && frameBand) {
       /* The outer frame reaches from the row the controls stand on down to just
          above the signature, whatever the cards come to - that is the band the
@@ -961,8 +1047,7 @@ function paintMap() {
       top = frameBand.top;
       bottom = frameBand.bottom;
     }
-    const rect = grid.box({ x: l - padX, y: top }, { x: r + padX, y: bottom });
-    if (!ring.full) groupTop = groupTop === null ? rect.r0 : Math.min(groupTop, rect.r0);
+    const rect = grid.box({ x: l - padX - dx, y: top - dy }, { x: r + padX - grid.cw - dx, y: bottom - dy });
     if (ring.full) {
       const pre = linesEl.getBoundingClientRect();
       siteRule = { top: pre.top + rect.r0 * g.ch, bottom: pre.top + rect.r1 * g.ch,
@@ -975,18 +1060,18 @@ function paintMap() {
     // Under the top line and over the bottom one, rather than written into
     // them: the name is set in the page's own serif and the badges in its mono,
     // and neither fits in a character cell.
-    const mid = (rect.c0 + rect.c1 + 1) / 2 * g.cw;
+    const mid = (rect.c0 + rect.c1 + 1) / 2 * grid.cw + dx;
     // Clear of the line rather than across it, so it is measured: the two are
     // set in different faces at different sizes, and neither is a cell tall.
     const put = (el, lineRow, on) => {
       if (!el) return;
       el.style.left = mid + 'px';
-      const h = el.getBoundingClientRect().height || g.ch;
+      const h = el.getBoundingClientRect().height || grid.ch;
       // On the line, or clear above it. The name is engraved into its line - the
       // band between a raised top line and the topmost card is not a name tall -
       // and it carries the ground with it, so the dashes stop either side.
-      el.style.top = (on ? lineRow * g.ch + g.ch / 2
-                         : lineRow * g.ch - h / 2 - 1) + 'px';
+      el.style.top = dy + (on ? lineRow * grid.ch + grid.ch / 2
+                              : lineRow * grid.ch - h / 2 - 1) + 'px';
     };
     put(ring.nameEl, rect.r0, true);
     // Engraved into the bottom line for the same reason the name is into the
@@ -996,21 +1081,6 @@ function paintMap() {
   }
   g.flush();
   if (gg !== g) gg.flush();
-
-  /* The single repositories have no frame, so the first one is lined up by hand:
-     its top rule onto the row the groups' top rules were drawn in. The frames
-     are put on whole cells and the card is not, which left it a few pixels off
-     whatever margin the stylesheet gave it. */
-  const first = mapEl.querySelector('.map-single-first');
-  if (first && groupTop !== null) {
-    const q = local(first);
-    const half = parseFloat(getComputedStyle(first).fontSize) / 2;
-    const off = (groupTop * gg.ch + gg.ch / 2) - (q.t + half);
-    if (Math.abs(off) > 0.5) {
-      const was = parseFloat(getComputedStyle(first).marginTop) || 0;
-      first.style.marginTop = (was + off) + 'px';
-    }
-  }
 }
 
 function renderMap() {
@@ -1069,9 +1139,6 @@ function renderMap() {
     const els = group.items.map(makeNode);
     all.push(...els);
     if (group.self) {
-      // Loose in their column, but still a set: the first one is lined up with
-      // the first card of the frames beside it.
-      els[0]?.classList.add('map-single-first');
       mapUnits.set(group.id, els);
       continue;
     }
@@ -1827,12 +1894,11 @@ function detailTarget() {
   if (narrow()) {
     const bar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bar-h')) || 56;
     const pad = Math.max(10, innerWidth * .03);
-    // Down to just above the CV box in the corner, not over it.
-    const cv = document.querySelector('.cv-corner');
-    const cvBox = cv?.getBoundingClientRect();
-    const cvTop = cvBox && cvBox.height ? cvBox.top - 6 : innerHeight - pad;
+    // Down to just above the support box in the corner, not over it.
+    const corner = document.querySelector('.support-corner')?.getBoundingClientRect();
+    const floor = corner && corner.height ? corner.top - 6 : innerHeight - pad;
     return { left: pad - w.left, top: bar + 6 - w.top,
-             width: innerWidth - pad * 2, height: Math.min(innerHeight - pad, cvTop) - bar - 6 };
+             width: innerWidth - pad * 2, height: Math.min(innerHeight - pad, floor) - bar - 6 };
   }
   if (!siteFrame) return null;
   /* Two cells in from the frame's rules at the sides and the foot - inside them,
@@ -1945,108 +2011,6 @@ function closeLightbox() {
 }
 addEventListener('resize', () => { if (lightbox) drawShotFrames(lightbox); });
 
-/* ------------------------------------------------------------------ cv */
-
-/* The CVs, opened from the box in the bottom-right corner: each page as a
-   picture - a PDF in a frame is not drawn by a phone's browser - in a frame of
-   its own, with tabs between them, a zoom, and the PDF itself to download. */
-const CVS = [
-  { key: 'cvAi', file: 'CV_AI_Internship' },
-  { key: 'cvIntern', file: 'CV_Internship' },
-  { key: 'cvTr', file: 'CV_Staj_TR' },
-  { key: 'cvMaster', file: 'CV_Master' },
-];
-const CV_ZOOMS = [1, 1.5, 2, 3];
-// Bumped whenever a CV changes, so a phone does not keep the old one cached.
-const CV_V = '?v=3';
-let cvView = null;
-
-function boxButton(label, className, tag = 'button') {
-  const b = document.createElement(tag);
-  if (tag === 'button') b.type = 'button';
-  b.className = 'cv-ctl ' + (className || '');
-  b.textContent = asciiBox([label], label.length + 2);
-  return b;
-}
-
-function openCv(index = 0) {
-  closeCv();
-  const veil = document.createElement('div');
-  veil.className = 'cvview';
-  veil.setAttribute('role', 'dialog');
-  veil.setAttribute('aria-label', 'CV');
-  const bar = document.createElement('div');
-  bar.className = 'cv-bar';
-  const tabs = document.createElement('div');
-  tabs.className = 'cv-tabs';
-  const tools = document.createElement('div');
-  tools.className = 'cv-tools';
-  bar.append(tabs, tools);
-  const stage = document.createElement('div');
-  stage.className = 'cv-stage';
-  const page = shotBox('', 'CV', 'cv-page');
-  stage.appendChild(page);
-  veil.append(bar, stage);
-
-  const state = { index, zoom: 0 };
-  const img = page.querySelector('img');
-  const out = boxButton('−', 'cv-zoom');
-  const into = boxButton('+', 'cv-zoom');
-  const save = boxButton(t('cvDownload'), 'cv-save', 'a');
-  const shut = boxButton('x', 'cv-close');
-  tools.append(out, into, save, shut);
-
-  /* Fitted to the stage at zoom 1 - the whole page in view - and wider from
-     there; the stage scrolls, and a phone's own pinch works on top. */
-  const size = () => {
-    const room = stage.getBoundingClientRect();
-    const fit = Math.min(room.width - 40, (room.height - 40) * 0.707);
-    img.style.width = Math.max(120, fit * CV_ZOOMS[state.zoom]) + 'px';
-    out.disabled = state.zoom === 0; into.disabled = state.zoom === CV_ZOOMS.length - 1;
-    drawShotFrame(page);
-  };
-  const show = (i) => {
-    state.index = i;
-    const cv = CVS[i];
-    img.src = 'assets/cv/' + cv.file + '.webp' + CV_V;
-    img.alt = t(cv.key);
-    save.href = 'assets/cv/' + cv.file + '.pdf' + CV_V;
-    save.setAttribute('download', cv.file + '.pdf');
-    tabs.querySelectorAll('.cv-tab').forEach((x, k) => x.classList.toggle('on', k === i));
-    stage.scrollTo(0, 0);
-  };
-  CVS.forEach((cv, i) => {
-    const b = boxButton(t(cv.key), 'cv-tab');
-    b.addEventListener('click', () => show(i));
-    tabs.appendChild(b);
-  });
-  out.addEventListener('click', () => { if (state.zoom > 0) { state.zoom--; size(); } });
-  into.addEventListener('click', () => { if (state.zoom < CV_ZOOMS.length - 1) { state.zoom++; size(); } });
-  shut.addEventListener('click', closeCv);
-  // A click on the empty ground round the page puts it away; the page itself
-  // zooms in a step.
-  stage.addEventListener('click', (event) => { if (event.target === stage) closeCv(); });
-  img.addEventListener('click', () => { state.zoom = (state.zoom + 1) % CV_ZOOMS.length; size(); });
-  img.addEventListener('load', size);
-
-  document.body.appendChild(veil);
-  cvView = { veil, size };
-  show(index);
-  size();
-  requestAnimationFrame(() => veil.classList.add('in'));
-}
-
-function closeCv() {
-  if (!cvView) return false;
-  const { veil } = cvView;
-  cvView = null;
-  veil.classList.remove('in');
-  setTimeout(() => veil.remove(), 200);
-  return true;
-}
-addEventListener('resize', () => cvView?.size());
-document.getElementById('cvBtn')?.addEventListener('click', () => openCv(0));
-
 /* A link drawn as a box, like the controls in the corners. */
 function detailLink(label, href) {
   const a = document.createElement('a');
@@ -2095,7 +2059,8 @@ function openDetail(item, card) {
     const src = (name) => 'assets/img/shots/' + name + '.webp';
     const fig = document.createElement('figure');
     fig.className = 'detail-shots';
-    const big = shotBox(src(shots[0]), item.title, 'detail-shotbox');
+    const big = shotBox(src(shots[0]), item.title, 'detail-shotbox', 'button');
+    big.type = 'button';
     const bigImg = big.querySelector('img');
     // A press on the picture opens it over the whole window.
     big.addEventListener('click', () => openLightbox(bigImg.src, item.title));
@@ -2211,8 +2176,9 @@ function placeDetail() {
 
 document.addEventListener('keydown', (event) => {
   if (event.key !== 'Escape') return;
-  // The CV or the picture first, if one is open over the card; the card on the next press.
-  if (!closeCv() && !closeLightbox()) closeDetail(false, true);
+  // The language list first, then the picture over the card, then the card: one a press.
+  if (document.querySelector('.lang-btn[aria-expanded="true"]')) return;
+  if (!closeLightbox()) closeDetail(false, true);
 });
 /* A click on the frame's empty ground, outside the box, puts it away too. */
 document.addEventListener('click', (event) => {

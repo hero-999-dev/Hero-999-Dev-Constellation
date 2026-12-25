@@ -22,7 +22,7 @@ has, with Georgia as the fallback. Nothing is bold — weights run 400 and 500 o
 one size, padding and shape.
 
 Four themes, taken in turn by the one button (it names the next one): **Dark** and **Light**
-use the same palette as `warsaw-cat-sitting` — cream, sand, amber, orange, terracotta, brown —
+share one warm palette — cream, sand, amber, orange, terracotta, brown —
 the same values, not an approximation. **Black** and **White** are the same page in greys, on
 pure black and pure white. A grey theme is the dark or light one with its palette swapped
 (`data-mono` on `<html>`), so every rule written for dark or light holds for it too. The choice
@@ -37,8 +37,8 @@ A single repository:
 
 ```js
 {
-  id: 'cat', title: 'Name shown on the card',
-  desc:  'dCat',           // an I18N key - one line in all four languages
+  id: 'name', title: 'Name shown on the card',
+  desc:  'dName',          // an I18N key - one line in all four languages
   repo:  'exact-repo-name',
   lang:  'HTML',
   private: true,
@@ -95,14 +95,16 @@ fit inside the frame with its pad, up to `CARD_FS_MAX`.
 On narrow screens the map is replaced by the two-column list, and that list scrolls inside its
 own area rather than scrolling the page.
 
-## CV
+## Support
 
-The **CV** box in the bottom-right corner of the projects' face opens a viewer with the four
-CVs in `assets/cv/` as tabs: each page is shown as a 200 dpi WebP (a PDF in an `<iframe>` is not
-drawn by a phone's browser), with a zoom and a download of the PDF itself. The list is `CVS` in
-`app.js`. The AI-internship CV is generated from `assets/cv/source/CV_AI_Internship.html`
-— edit that, print it to an A4 PDF from Chromium (no margins, backgrounds on), and render the
-page again with `pdftoppm -r 200 -png -singlefile`.
+The **Support the dev** box in the bottom-right corner of the projects' face is a plain link to
+Buy Me a Coffee. Its address is in `index.html`, its words are the `support` key in `I18N`.
+
+## Arrows
+
+The heads on the hardware runs, the language button's caret and the arrows at the window's edge
+are not letters: `TIP` in `app.js` holds one private character for each while the text is laid
+out, and `inkText()` swaps it for a span one cell wide that the stylesheet draws (`.tip`).
 
 ## Hardware
 

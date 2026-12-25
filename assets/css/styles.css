@@ -1,6 +1,6 @@
 /* ============================================================
    Hero Dev — Constellation
-   Palette taken from warsaw-cat-sitting, values unchanged: cream,
+   Palette shared with the other projects' pages: cream,
    sand, amber, orange, terracotta, brown. Dark theme under
    [data-theme="dark"].
    ============================================================ */
@@ -18,6 +18,7 @@
   /* warm light */
   --amber:      #F6A03D;
   --amber-soft: #FFC978;
+  --hover:      var(--amber);
   --orange:     #E8813C;
   --terra:      #AE5228;
 
@@ -275,7 +276,7 @@ body.boot .gate, body.boot .wrap{ transition:none; }
 }
 /* The halo only - the ink is the variable above, so the hover below still wins. */
 :root[data-theme="dark"] .edge{ text-shadow:0 0 16px rgba(232,129,60,.3); }
-.edge:hover, .edge:focus-visible{ color:var(--amber); }
+.edge:hover, .edge:focus-visible{ color:var(--hover); }
 .edge-right{ right:0; }
 .edge-left{ left:0; }
 body.on-saturn .edge-left{ display:none; }
@@ -321,7 +322,7 @@ body:not(.on-saturn) .edge-right{ display:none; }
 }
 /* Amber under the pointer, the way every other thing you can press on this page
    answers - the credits were the one place that lit a different colour. */
-.gate-insp a:hover{ color:var(--amber); border-color:var(--amber); }
+.gate-insp a:hover{ color:var(--hover); border-color:var(--hover); }
 /* The credit line under the log - quieter than the links, and not one of them. */
 .gate-insp-note{
   margin:.8em 0 0; font-family:var(--font-mono); font-size:.86em;
@@ -373,7 +374,7 @@ body:not(.on-saturn) .edge-right{ display:none; }
      star's own opacity is what holds them back behind it. */
   color:var(--terra); user-select:none; transform:translate(-50%, -50%);
 }
-:root[data-theme="dark"] .gate-star{ color:var(--amber); }
+:root[data-theme="dark"] .gate-star{ color:var(--hover); }
 /* A shooting star, drawn on its own character grid over the whole sky and
    stepped a frame at a time by app.js. It wears the planet's type, size, ink and
    halo exactly, so the streak reads as the same hand drawing both - the ramp's
@@ -426,7 +427,7 @@ body:not(.on-saturn) .edge-right{ display:none; }
    or its empty half would swallow them. */
 .gate-mark{ margin:0; font-size:var(--chrome-font); }
 .gate-mark a{ pointer-events:auto; cursor:pointer; transition:color .12s var(--ease); }
-.gate-mark a:hover{ color:var(--amber); }
+.gate-mark a:hover{ color:var(--hover); }
 .gate-mark a:active{ filter:brightness(1.25); }
 
 /* ------------------------------------------------------------ chrome */
@@ -524,7 +525,10 @@ body:not(.on-saturn) .topbar .gate-top{ display:none; }
 .pill{ font-size:var(--pill-font, var(--chrome-font)); transition:filter .12s var(--ease), transform .12s var(--ease); }
 .pill:active{ transform:translateY(1px); filter:brightness(1.25); }
 .pill{ display:inline-block; cursor:pointer; }
-.pill:hover{ color:var(--amber); }
+/* Only where there is a pointer to hover: a tap leaves :hover stuck on a phone. */
+@media (hover:hover){ .pill:hover{ color:var(--hover); } }
+/* Amber on cream is too pale to read, so the warm light theme answers in brown. */
+:root:not([data-theme="dark"]):not([data-mono]){ --hover:var(--brown); }
 /* No latched colour on the two face switches: which face you are looking at is
    the whole screen, and a button that changed colour to tell you so read as a
    toggle stuck down. The press feedback above is the answer they give. */
@@ -568,27 +572,22 @@ body:not(.on-saturn) .topbar .gate-top{ display:none; }
   color:var(--terra);
 }
 :root[data-theme="dark"] .map-lines{ color:var(--orange); }
+/* The groups' frames are cut in the cards' own cell - see paintMap(). */
+.map-groups{ font-size:var(--card-fs); }
 /* The band between the controls and the signature is the padding fitMap()
    writes; the block of columns is centred in what is left. */
 .map-nodes{ position:absolute; inset:0; pointer-events:none;
             display:flex; align-items:center; justify-content:center; }
-/* The phone's columns, side by side. Every length is in em of the card type, so
-   it scales with the cards: the gaps hold a group frame's two-cell pad either
-   side and still leave the frames a little air between them. */
-.map-cols{ display:flex; align-items:flex-start; gap:3.4em; font-size:var(--card-fs); }
+/* The phone's columns, side by side. Every length is a whole number of the
+   cards' own cells - ch across, em down - so the frames drawn round them land
+   on the same grid: six across holds a frame's two-cell pad either side and
+   leaves the frames air between them. */
+.map-cols{ display:flex; align-items:flex-start; gap:6ch; font-family:var(--font-mono); font-weight:700; line-height:1; font-size:var(--card-fs); }
 .map-col{ display:flex; flex-direction:column; gap:1em; }
 /* A group is a frame round its cards: the margin is the pad it is drawn with
    plus room for the next frame's name, so two groups in one column stand clear
    of each other. */
-.map-group{ display:flex; flex-direction:column; gap:.7em; margin:2em 0; }
-.map-group:first-child{ margin-top:2em; }
-.map-group:last-child{ margin-bottom:1.6em; }
-/* The single repositories have no frame, so their first card's top rule is set
-   level with the rule of the frames beside it: a group's first card stands 2em
-   down, its frame's rule two cells (.84em each) above that and inked half a cell
-   into its row, and a card's own rule half a line into its first. */
-.map-single-first{ margin-top:.24em; }
-
+.map-group{ display:flex; flex-direction:column; gap:1em; margin:2em 0; }
 /* A frame's name sits under its top line and its badges over its bottom one,
    both placed by paintMap(). The name is set the way the name over the airlock
    is - the plate-label serif, tracked wide - and the badges the way a card's
@@ -616,7 +615,7 @@ body:not(.on-saturn) .topbar .gate-top{ display:none; }
 /* The site's name is a link like every card is - the name itself, not a box
    round it: two positioned boxes would each take the centring transform. */
 .ring-link{ pointer-events:auto; cursor:pointer; }
-.ring-link:hover{ color:var(--amber); }
+.ring-link:hover{ color:var(--hover); }
 
 /* A card is a drawn box: app.js writes the frame and everything inside it, and
    all that is left here is how big a character is. The ground behind it is the
@@ -630,7 +629,7 @@ body:not(.on-saturn) .topbar .gate-top{ display:none; }
   background:var(--ground);
   transition:transform .2s var(--ease), color .2s var(--ease);
 }
-a.node:hover{ color:var(--amber); }
+a.node:hover{ color:var(--hover); }
 
 
 
@@ -690,7 +689,7 @@ a.node:hover{ color:var(--amber); }
   /* A name that stands for a repository is a link, the way the ring names are up
      on the map - and it answers the pointer the way everything else here does. */
   a.branch-head{ cursor:pointer; transition:color .14s var(--ease); }
-  a.branch-head:hover{ color:var(--amber); }
+  a.branch-head:hover{ color:var(--hover); }
   a.branch-head:active{ filter:brightness(1.25); }
   /* No padding of its own: the group is a column, and its name has to start at
      the same height as the name over the column beside it. */
@@ -715,16 +714,8 @@ a.node:hover{ color:var(--amber); }
    `color-scheme` makes the list belong to this page. Button plus list, so the
    menu is ours to paint. */
 .lang-pick{ position:relative; }
-.lang-btn{ display:flex; align-items:center; gap:.45rem; }
-.lang-caret{
-  width:9px; height:6px; flex:none;
-  fill:none; stroke:currentColor; stroke-width:1.4;
-  stroke-linecap:round; stroke-linejoin:round;
-  opacity:.75;
-  transition:transform .18s var(--ease);
-}
-.lang-btn[aria-expanded="true"] .lang-caret{ transform:rotate(180deg); }
-
+/* A block, or the text line it would sit in lifts it above its neighbours. */
+.lang-btn{ display:block; }
 /* Drawn like every other box on the page: app.js writes the rules and the
    uprights into the rows themselves, so all this carries is the face, the
    weight and the ground - the same as the button it hangs from, which is why
@@ -748,7 +739,7 @@ a.node:hover{ color:var(--amber); }
   padding:0; cursor:pointer; color:inherit; white-space:pre;
   transition:color .14s var(--ease);
 }
-.lang-menu li:hover{ color:var(--amber); }
+.lang-menu li:hover, .lang-menu li:focus-visible{ color:var(--hover); outline:none; }
 /* The two rules are the box, not a choice. */
 .lang-rule{ cursor:default; }
 .lang-rule:hover{ color:inherit; }
@@ -816,7 +807,7 @@ a.node:hover{ color:var(--amber); }
    and nothing could move them at all. */
 .dev-stage{ position:relative; flex:1; min-height:0; margin:.6rem .5rem .5rem;
             container-type:inline-size;
-            --dev-fs:max(clamp(8px, min(3.2cqw, 1.75vh), 15px), calc(var(--u) * 15)); }
+            --dev-fs:max(clamp(8px, min(3.2cqw, 1.75vh), 13px), calc(var(--u) * 13)); }
 /* The runs between the machines, drawn character by character by paintLines()
    into a grid laid over the panel. Same face, ink and leading as the boxes it
    joins; it takes no clicks, so a card can be dragged straight through it. */
@@ -981,9 +972,14 @@ a.node:hover{ color:var(--amber); }
 /* ---------------------------------------------------------------- detail */
 
 /* Opening a card: everything else on the face fades, the outer frame stays. */
-.map-cols, .ring-name-group, .map-groups, .list{ transition:opacity .35s var(--ease); }
+.map-cols, .ring-name-group, .map-groups{ transition:opacity .35s var(--ease); }
+.list{ transition:opacity .35s var(--ease), transform .56s var(--ease); }
 body.detail-open .map-cols, body.detail-open .ring-name-group,
-body.detail-open .map-groups, body.detail-open .list{ opacity:0; pointer-events:none; }
+body.detail-open .map-groups, body.detail-open .list{
+  opacity:0; pointer-events:none;
+  /* Out of the keyboard's reach as well, once faded. */
+  visibility:hidden; transition:opacity .35s var(--ease), visibility 0s .35s;
+}
 
 /* The card, grown. No ground of its own - the sky shows through - and every
    length inside it in em of the card it came out of, so it reads as the same
@@ -1065,12 +1061,12 @@ body.detail-open .map-groups, body.detail-open .list{ opacity:0; pointer-events:
   .detail-shotbox img{ max-height:calc(100cqh - 4em); }
   .detail-shots:has(.detail-thumbs) .detail-shotbox img{ max-height:calc(100cqh - 11.5em); }
 }
-.detail-shotbox:hover{ color:var(--amber); }
+.detail-shotbox:hover{ color:var(--hover); }
 .detail-thumbs{ display:flex; gap:.4em; justify-content:center; flex-wrap:wrap; }
 .detail-thumb{ cursor:pointer; padding:1.4em 1.5em; opacity:.55; transition:opacity .14s var(--ease), color .14s var(--ease); }
 .detail-thumb img{ height:3em; width:auto; }
 .detail-thumb:hover, .detail-thumb.on{ opacity:1; }
-.detail-thumb:hover{ color:var(--amber); }
+.detail-thumb:hover{ color:var(--hover); }
 
 /* A picture opened over the whole window: the page dimmed behind it, the
    picture in its frame, as large as the window allows. */
@@ -1094,54 +1090,44 @@ body.detail-open .map-groups, body.detail-open .list{ opacity:0; pointer-events:
   font-family:var(--font-mono); font-weight:700;
   transition:color .14s var(--ease);
 }
-.detail-link:hover, .detail-close:hover{ color:var(--amber); }
+.detail-link:hover, .detail-close:hover{ color:var(--hover); }
 .detail-close{
   /* Tucked into the top-right corner, a cell inside the frame's rules. */
   position:absolute; top:1.05em; right:1.25em; padding:0; border:0; background:none;
   font-size:max(1em, 11px);
 }
 
-/* ------------------------------------------------------------------- cv */
+/* -------------------------------------------------------------- support */
 
-/* The CV box in the bottom-right corner, mirroring the signature: on the
+/* The support box in the bottom-right corner, level with the signature: on the
    projects' face only - the sky's corner is the credits'. */
-.cv-corner{ position:fixed; right:var(--corner); bottom:.42rem; z-index:21; }
-.cv-corner .pill{ font-size:var(--chrome-font); }
-body.on-saturn .cv-corner{ display:none; }
-/* On a phone the bottom-right corner is where the pages' boxes run into it;
-   the signature stands down on the pages, so the CV takes its corner. */
-@media (max-width: 860px){ .cv-corner{ right:auto; left:var(--corner); }
-  body.on-hw .cv-corner{ display:none; } }
-
-/* The viewer: a bar of drawn boxes over the page, the page in its frame. */
-.cvview{
-  position:fixed; inset:0; z-index:9000; display:flex; flex-direction:column;
-  background:color-mix(in srgb, var(--ground) 94%, transparent);
-  opacity:0; transition:opacity .2s var(--ease);
-  font-family:var(--font-mono); font-weight:700; color:var(--box-ink);
-}
-.cvview.in{ opacity:1; }
-.cv-bar{
-  display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem;
-  padding:.5rem var(--corner); font-size:clamp(9px, 1vw, 13px);
-}
-.cv-tabs, .cv-tools{ display:flex; flex-wrap:wrap; gap:.4rem; }
-.cv-ctl{
-  white-space:pre; line-height:1; font:inherit; color:inherit; background:none; border:0; padding:0;
-  cursor:pointer; text-decoration:none; transition:color .14s var(--ease), opacity .14s var(--ease);
-}
-.cv-ctl:hover{ color:var(--amber); }
-.cv-tab{ opacity:.55; }
-.cv-tab.on{ opacity:1; }
-.cv-ctl:disabled{ opacity:.3; cursor:default; }
-.cv-stage{
-  flex:1; min-height:0; overflow:auto; -webkit-overflow-scrolling:touch;
-  display:flex; padding:10px; font-size:clamp(9px, 1vw, 13px);
-}
-.cv-page{ margin:auto; cursor:zoom-in; }
-.cv-page img{ height:auto; background:#fff; }
+.support-corner{ position:fixed; right:var(--corner); bottom:.42rem; z-index:21; line-height:1; }
+.support-corner .pill{ display:block; text-decoration:none; font-size:var(--chrome-font); }
+body.on-saturn .support-corner{ display:none; }
+/* On a phone the signature stands down on the pages, so this takes its corner,
+   on the ground of its own because the list scrolls under it. */
 @media (max-width: 860px){
-  .cv-bar{ font-size:clamp(8px, 2.6vw, 12px); }
-  .cv-tabs{ order:2; width:100%; justify-content:center; }
-  .cv-tools{ order:1; width:100%; justify-content:flex-end; }
+  .support-corner{ right:auto; left:var(--corner); background:var(--ground); }
+  body.on-hw .support-corner{ display:none; }
+  .list{ padding-bottom:4.2rem; }
 }
+
+/* --------------------------------------------------------------- arrows */
+
+/* One cell of the grid, drawn rather than typed - see TIP in app.js. The heads
+   carry their own stem to the edge of the cell, so they join the run. */
+.tip{
+  display:inline-block; width:1ch; height:1em; vertical-align:top;
+  background:currentColor;
+  -webkit-mask:var(--tip) center / 100% 100% no-repeat; mask:var(--tip) center / 100% 100% no-repeat;
+}
+.tip-up{ --tip:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 100' preserveAspectRatio='none'%3E%3Cpath d='M30 100V14M8 42L30 14L52 42' fill='none' stroke='%23000' stroke-width='11'/%3E%3C/svg%3E"); }
+.tip-down{ --tip:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 100' preserveAspectRatio='none'%3E%3Cpath d='M30 0V86M8 58L30 86L52 58' fill='none' stroke='%23000' stroke-width='11'/%3E%3C/svg%3E"); }
+.tip-left{ --tip:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 100' preserveAspectRatio='none'%3E%3Cpath d='M60 54H8M34 30L8 54L34 78' fill='none' stroke='%23000' stroke-width='11'/%3E%3C/svg%3E"); }
+.tip-right{ --tip:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 100' preserveAspectRatio='none'%3E%3Cpath d='M0 54H52M26 30L52 54L26 78' fill='none' stroke='%23000' stroke-width='11'/%3E%3C/svg%3E"); }
+.tip-caret{ --tip:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 100' preserveAspectRatio='none'%3E%3Cpath d='M8 42L30 66L52 42' fill='none' stroke='%23000' stroke-width='11'/%3E%3C/svg%3E"); }
+.tip-mark{ --tip:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 100' preserveAspectRatio='none'%3E%3Cpath d='M18 32L42 54L18 76' fill='none' stroke='%23000' stroke-width='11'/%3E%3C/svg%3E"); }
+.tip-back{ --tip:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 100' preserveAspectRatio='none'%3E%3Cpath d='M42 32L18 54L42 76' fill='none' stroke='%23000' stroke-width='11'/%3E%3C/svg%3E"); }
+/* The list's caret points down to open it and up to put it away. */
+.tip-caret{ transform-origin:50% 54%; transition:transform .18s var(--ease); }
+.lang-btn[aria-expanded="true"] .tip-caret{ transform:rotate(180deg); }
