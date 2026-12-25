@@ -347,14 +347,13 @@ function initLang() {
    rule written for dark or light holds for it as well. */
 const THEMES = ['dark', 'light', 'black', 'white'];
 const THEME_GROUND = { dark: '#1A1411', light: '#EEDAB6', black: '#000000', white: '#FFFFFF' };
-let THEME = 'dark';
+let THEME = 'black';
 
 function applyTheme(mode) {
-  THEME = THEMES.includes(mode) ? mode : 'dark';
+  THEME = THEMES.includes(mode) ? mode : 'black';
   const root = document.documentElement;
   root.dataset.theme = THEME === 'light' || THEME === 'white' ? 'light' : 'dark';
   if (THEME === 'black' || THEME === 'white') root.dataset.mono = ''; else delete root.dataset.mono;
-  store.set('hdh-theme', THEME);
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_GROUND[THEME]);
   paintChrome();
 }
@@ -518,12 +517,14 @@ function barCells(code) {
 }
 
 function initTheme() {
-  const saved = store.get('hdh-theme');
-  // Dark unless the visitor has said otherwise - most people prefer it, and the
-  // planet burns against the black better than it sits on the amber.
-  applyTheme(THEMES.includes(saved) ? saved : 'dark');
+  // Black unless the visitor has said otherwise, and only a press of the button
+  // is saying so. The old key was written on every visit, so a `dark` in it may
+  // be nothing but the old default: that one is not carried over.
+  const old = store.get('hdh-theme');
+  const saved = store.get('hdh-theme-pick') || (old === 'dark' ? null : old);
+  applyTheme(THEMES.includes(saved) ? saved : 'black');
   for (const btn of document.querySelectorAll('[data-theme-toggle]')) {
-    btn.addEventListener('click', () => applyTheme(nextTheme()));
+    btn.addEventListener('click', () => { applyTheme(nextTheme()); store.set('hdh-theme-pick', THEME); });
   }
 }
 

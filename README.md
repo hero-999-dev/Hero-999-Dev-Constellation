@@ -25,8 +25,8 @@ Four themes, taken in turn by the one button (it names the next one): **Dark** a
 share one warm palette — cream, sand, amber, orange, terracotta, brown —
 the same values, not an approximation. **Black** and **White** are the same page in greys, on
 pure black and pure white. A grey theme is the dark or light one with its palette swapped
-(`data-mono` on `<html>`), so every rule written for dark or light holds for it too. The choice
-is remembered in `localStorage`.
+(`data-mono` on `<html>`), so every rule written for dark or light holds for it too. **Black** is
+what a first visit opens in; a theme picked with the button is remembered in `localStorage`.
 
 ## Adding a repository
 
