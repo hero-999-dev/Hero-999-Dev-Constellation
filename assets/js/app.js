@@ -40,6 +40,12 @@ const BRANCHES = [
     live: 'https://hero-999-dev.github.io/RomRedux/',
   },
   {
+    id: 'orch', title: 'Pixel AI Orchestra',
+    desc: 'dOrch',
+    repo: 'pixel-ai-orchestra', lang: 'Desktop', private: false,
+    live: 'https://hero-999-dev.github.io/pixel-ai-orchestra/',
+  },
+  {
     id: 'herogo', title: 'HeroGo',
     desc: 'dGo',
     repo: 'HeroGo', lang: 'Desktop', private: false,
@@ -95,16 +101,6 @@ const BRANCHES = [
         live: 'https://hero-999-dev.github.io/nebula-web/' },
     ],
   },
-  {
-    id: 'orch', ring: 'AI Orchestra',
-    children: [
-      { title: 'AI Orchestra', desc: 'dOrch',
-        repo: 'ai-orchestra', lang: 'Desktop', private: true },
-      { title: 'ai-orchestra-web', desc: 'dDocs',
-        repo: 'ai-orchestra-web', lang: 'HTML', private: false,
-        live: 'https://hero-999-dev.github.io/ai-orchestra-web/' },
-    ],
-  },
 ];
 
 /* Which groups stand in which column, by id - `self` is the single repositories.
@@ -114,10 +110,10 @@ const BRANCHES = [
    is wide for its height, three on one that is tall for its width. */
 const COLUMNS = {
   wide: [
-    [['self'], ['pomo'], ['cube', 'lea'], ['nebula', 'orch']],
-    [['self'], ['pomo', 'lea'], ['cube', 'nebula', 'orch']],
+    [['self'], ['pomo'], ['cube', 'lea'], ['nebula']],
+    [['self'], ['pomo', 'lea'], ['cube', 'nebula']],
   ],
-  narrow: [['self', 'cube', 'nebula'], ['pomo', 'lea', 'orch']],
+  narrow: [['self', 'cube', 'nebula'], ['pomo', 'lea']],
 };
 
 /* The page's own repository. It is not a card - it is the name of the outer
@@ -173,7 +169,7 @@ const I18N = {
     dGo: 'Light control for Legion Go.', support: 'Support the dev',
     dLea: 'A hook for Claude Code.',
     dDevKit: 'Its art, in the real garden.', dDocs: 'Docs, behind a password.',
-    dNebula: 'Calm notes, a real editor.', dOrch: 'One workspace for AI CLIs.',
+    dNebula: 'Calm notes, a real editor.', dOrch: 'A pixel office of AI models.',
     dSelf: 'A map of every repository.',
   },
   tr: {
@@ -194,7 +190,7 @@ const I18N = {
     dGo: 'Legion Go için hafif kontrol.', support: 'Geliştiriciyi destekle',
     dLea: 'Claude Code için hook.',
     dDevKit: 'Çizimleri oyunda önizler.', dDocs: 'Şifreli dokümantasyon.',
-    dNebula: 'Sakin notlar, gerçek editör.', dOrch: "AI CLI'ları için tek alan.",
+    dNebula: 'Sakin notlar, gerçek editör.', dOrch: 'YZ modellerinin piksel ofisi.',
     dSelf: "Her repo'nun haritası.",
   },
   pl: {
@@ -215,7 +211,7 @@ const I18N = {
     dGo: 'Lekki panel dla Legion Go.', support: 'Wesprzyj twórcę',
     dLea: 'Hook do Claude Code.',
     dDevKit: 'Grafika w prawdziwym ogrodzie.', dDocs: 'Dokumentacja za hasłem.',
-    dNebula: 'Spokojne notatki, edytor.', dOrch: 'Jedno miejsce na AI CLI.',
+    dNebula: 'Spokojne notatki, edytor.', dOrch: 'Pikselowe biuro modeli AI.',
     dSelf: 'Mapa wszystkich repozytoriów.',
   },
   de: {
@@ -236,7 +232,7 @@ const I18N = {
     dGo: 'Schlanke Legion-Go-Zentrale.', support: 'Entwickler unterstützen',
     dLea: 'Ein Hook für Claude Code.',
     dDevKit: 'Grafik im echten Garten.', dDocs: 'Doku hinter Passwort.',
-    dNebula: 'Ruhige Notizen mit Editor.', dOrch: 'Ein Ort für KI-CLIs.',
+    dNebula: 'Ruhige Notizen mit Editor.', dOrch: 'Ein Pixelbüro für KI-Modelle.',
     dSelf: 'Karte aller Repositorys.',
   },
   fr: {
@@ -257,7 +253,7 @@ const I18N = {
     dGo: 'Contrôle léger du Legion Go.', support: 'Soutenir le dev',
     dLea: 'Un hook pour Claude Code.',
     dDevKit: 'Ses dessins, dans le vrai jeu.', dDocs: 'Doc protégée par mot de passe.',
-    dNebula: 'Notes calmes, vrai éditeur.', dOrch: 'Un espace pour les CLI d\'IA.',
+    dNebula: 'Notes calmes, vrai éditeur.', dOrch: 'Un bureau pixel pour les IA.',
     dSelf: 'La carte de tous les dépôts.',
   },
   it: {
@@ -278,7 +274,7 @@ const I18N = {
     dGo: 'Controllo leggero Legion Go.', support: 'Sostieni il dev',
     dLea: 'Un hook per Claude Code.',
     dDevKit: 'I disegni nel vero giardino.', dDocs: 'Documenti dietro password.',
-    dNebula: 'Note calme, un vero editor.', dOrch: 'Un posto solo per le CLI IA.',
+    dNebula: 'Note calme, un vero editor.', dOrch: 'Un ufficio pixel per le IA.',
     dSelf: 'Mappa di tutti i repository.',
   },
   es: {
@@ -299,7 +295,7 @@ const I18N = {
     dGo: 'Control ligero de Legion Go.', support: 'Apoya al dev',
     dLea: 'Un hook para Claude Code.',
     dDevKit: 'Su arte, en el jardín real.', dDocs: 'Docs tras una contraseña.',
-    dNebula: 'Notas tranquilas, con editor.', dOrch: 'Un espacio para las CLI de IA.',
+    dNebula: 'Notas tranquilas, con editor.', dOrch: 'Una oficina píxel para las IA.',
     dSelf: 'Mapa de cada repositorio.',
   },
   pt: {
@@ -320,7 +316,7 @@ const I18N = {
     dGo: 'Controle leve do Legion Go.', support: 'Apoie o dev',
     dLea: 'Um hook para o Claude Code.',
     dDevKit: 'Sua arte, no jardim real.', dDocs: 'Docs atrás de uma senha.',
-    dNebula: 'Notas calmas, editor real.', dOrch: 'Um espaço para as CLIs de IA.',
+    dNebula: 'Notas calmas, editor real.', dOrch: 'Um escritório pixel de IAs.',
     dSelf: 'Mapa de todos os repositórios.',
   },
 };
