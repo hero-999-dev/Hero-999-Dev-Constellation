@@ -18,7 +18,7 @@ const GH = (repo) => `https://github.com/${OWNER}/${repo}`;
    repository (SELF) - on a phone, the column headed by its name.
    `desc` and the two category words in `lang` are I18N keys, not text. Keep every
    translation to ONE line: card height is pinned (NODE_ROWS), so a second line
-   is clipped rather than fitted. Check all four after editing.
+   is clipped rather than fitted. Check every language after editing.
    Course work and other one-off repositories do not belong here - only projects. */
 const BRANCHES = [
   {
@@ -151,7 +151,7 @@ function inkText(el, text) {
 
 /* --------------------------------------------------------------- language */
 
-/* Four locales, one flat table. Repository names, the Pixel Pomo label and
+/* Eight locales, one flat table. Repository names, the Pixel Pomo label and
    language names (Dart, Python, HTML...) are proper nouns and stay put; only
    prose and the two category badges are translated. */
 const I18N = {
@@ -238,6 +238,90 @@ const I18N = {
     dDevKit: 'Grafik im echten Garten.', dDocs: 'Doku hinter Passwort.',
     dNebula: 'Ruhige Notizen mit Editor.', dOrch: 'Ein Ort für KI-CLIs.',
     dSelf: 'Karte aller Repositorys.',
+  },
+  fr: {
+    onGithub: 'Sur GitHub', openLive: 'Ouvrir le site', close: 'Fermer',
+    inspiration: 'Inspiration',
+    home: 'Accueil', projectsHardware: 'Projets & matériel',
+    projects: 'Projets',
+    hardware: 'Matériel', black: 'Noir', white: 'Blanc', dark: 'Sombre', light: 'Clair',
+    private: 'Privé', public: 'Public', live: 'En ligne',
+    Extension: 'Extension', Desktop: 'Bureau',
+    handheld: 'Console portable', phone: 'Téléphone', integrated: 'intégré',
+    vibecoded: 'Ce projet a été vibecodé avec Opus 5',
+    dPomo: 'Minuteur Pomodoro en pixels.', dWeb: 'Fonctionne dans le navigateur.',
+    dKit: 'Éditeur pour ses sprites.', dCube: '15 outils pour YouTube.',
+    dSplit: 'Découpe vidéo pour Discord.',
+    dClaw: 'Limites IA à côté de l\'heure.',
+    dRubik: 'Résout 70 casse-têtes.', dRom: 'Libère de l\'espace disque.',
+    dGo: 'Contrôle léger du Legion Go.', support: 'Soutenir le dev',
+    dLea: 'Un hook pour Claude Code.',
+    dDevKit: 'Ses dessins, dans le vrai jeu.', dDocs: 'Doc protégée par mot de passe.',
+    dNebula: 'Notes calmes, vrai éditeur.', dOrch: 'Un espace pour les CLI d\'IA.',
+    dSelf: 'La carte de tous les dépôts.',
+  },
+  it: {
+    onGithub: 'Su GitHub', openLive: 'Apri il sito', close: 'Chiudi',
+    inspiration: 'Ispirazione',
+    home: 'Home', projectsHardware: 'Progetti e hardware',
+    projects: 'Progetti',
+    hardware: 'Hardware', black: 'Nero', white: 'Bianco', dark: 'Scuro', light: 'Chiaro',
+    private: 'Privato', public: 'Pubblico', live: 'Live',
+    Extension: 'Estensione', Desktop: 'Desktop',
+    handheld: 'Console portatile', phone: 'Telefono', integrated: 'integrata',
+    vibecoded: 'Questo progetto è stato vibecodato con Opus 5',
+    dPomo: 'Timer Pomodoro in pixel art.', dWeb: 'Funziona nel browser.',
+    dKit: 'Editor per i suoi sprite.', dCube: '15 strumenti per YouTube.',
+    dSplit: 'Divide i video per Discord.',
+    dClaw: 'Limiti IA vicino all\'ora.',
+    dRubik: 'Risolve 70 rompicapi.', dRom: 'Libera spazio su disco.',
+    dGo: 'Controllo leggero Legion Go.', support: 'Sostieni il dev',
+    dLea: 'Un hook per Claude Code.',
+    dDevKit: 'I disegni nel vero giardino.', dDocs: 'Documenti dietro password.',
+    dNebula: 'Note calme, un vero editor.', dOrch: 'Un posto solo per le CLI IA.',
+    dSelf: 'Mappa di tutti i repository.',
+  },
+  es: {
+    onGithub: 'En GitHub', openLive: 'Abrir el sitio', close: 'Cerrar',
+    inspiration: 'Inspiración',
+    home: 'Inicio', projectsHardware: 'Proyectos y hardware',
+    projects: 'Proyectos',
+    hardware: 'Hardware', black: 'Negro', white: 'Blanco', dark: 'Oscuro', light: 'Claro',
+    private: 'Privado', public: 'Público', live: 'Live',
+    Extension: 'Extensión', Desktop: 'Escritorio',
+    handheld: 'Consola portátil', phone: 'Teléfono', integrated: 'integrada',
+    vibecoded: 'Este proyecto se hizo con vibecoding y Opus 5',
+    dPomo: 'Pomodoro en pixel art.', dWeb: 'Funciona en el navegador.',
+    dKit: 'Editor para sus sprites.', dCube: '15 herramientas para YouTube.',
+    dSplit: 'Divide vídeos para Discord.',
+    dClaw: 'Límites de IA junto al reloj.',
+    dRubik: 'Resuelve 70 rompecabezas.', dRom: 'Libera espacio en el disco.',
+    dGo: 'Control ligero de Legion Go.', support: 'Apoya al dev',
+    dLea: 'Un hook para Claude Code.',
+    dDevKit: 'Su arte, en el jardín real.', dDocs: 'Docs tras una contraseña.',
+    dNebula: 'Notas tranquilas, con editor.', dOrch: 'Un espacio para las CLI de IA.',
+    dSelf: 'Mapa de cada repositorio.',
+  },
+  pt: {
+    onGithub: 'No GitHub', openLive: 'Abrir o site', close: 'Fechar',
+    inspiration: 'Inspiração',
+    home: 'Início', projectsHardware: 'Projetos e hardware',
+    projects: 'Projetos',
+    hardware: 'Hardware', black: 'Preto', white: 'Branco', dark: 'Escuro', light: 'Claro',
+    private: 'Privado', public: 'Público', live: 'Online',
+    Extension: 'Extensão', Desktop: 'Desktop',
+    handheld: 'Console portátil', phone: 'Telefone', integrated: 'integrada',
+    vibecoded: 'Este projeto foi feito com vibecoding e Opus 5',
+    dPomo: 'Pomodoro em pixel art.', dWeb: 'Roda no navegador.',
+    dKit: 'Editor para os seus sprites.', dCube: '15 ferramentas para o YouTube.',
+    dSplit: 'Divide vídeos para o Discord.',
+    dClaw: 'Limites de IA ao lado da hora.',
+    dRubik: 'Resolve 70 quebra-cabeças.', dRom: 'Libera espaço no disco.',
+    dGo: 'Controle leve do Legion Go.', support: 'Apoie o dev',
+    dLea: 'Um hook para o Claude Code.',
+    dDevKit: 'Sua arte, no jardim real.', dDocs: 'Docs atrás de uma senha.',
+    dNebula: 'Notas calmas, editor real.', dOrch: 'Um espaço para as CLIs de IA.',
+    dSelf: 'Mapa de todos os repositórios.',
   },
 };
 
@@ -512,7 +596,8 @@ function barCells(code) {
   const T = (key) => (I18N[code] && I18N[code][key]) || I18N.en[key] || key;
   const words = [T('home'), T('projects'), T('hardware')];
   words.push(' '.repeat(Math.max(...THEMES.map((m) => T(m).length))));
-  words.push(' '.repeat(7 + 2));               // "English"/"Deutsch" + " v"
+  const names = [...document.querySelectorAll('.topbar [data-lang]')].map((li) => langName(li).length);
+  words.push(' '.repeat(Math.max(...names) + 2));   // the longest language name + its caret
   return words.reduce((n, word) => n + word.length + 4, 0);
 }
 

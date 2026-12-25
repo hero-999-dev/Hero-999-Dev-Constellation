@@ -38,7 +38,7 @@ A single repository:
 ```js
 {
   id: 'name', title: 'Name shown on the card',
-  desc:  'dName',          // an I18N key - one line in all four languages
+  desc:  'dName',          // an I18N key - one line in every language
   repo:  'exact-repo-name',
   lang:  'HTML',
   private: true,
@@ -73,7 +73,7 @@ left without one on purpose.
 Only projects belong here — course work and one-off repositories stay off the page.
 
 Descriptions are one line and the badges one row: card height is pinned (`NODE_ROWS`), so a
-second line is clipped rather than fitted. Check all four languages after editing.
+second line is clipped rather than fitted. Check every language after editing.
 
 ### The page's own repository
 
@@ -270,7 +270,7 @@ for it, or the straight `go ↔ acer` run passes through the box in the middle.
 ## Site language
 
 A picker sits beside the theme switch, on the lock screen and in the header: **English,
-Türkçe, Polski, Deutsch**. The choice is remembered in `localStorage`; with nothing stored
+Türkçe, Polski, Deutsch, Français, Italiano, Español, Português**. The choice is remembered in `localStorage`; with nothing stored
 the browser's own language decides, falling back to English.
 
 All the strings live in one flat `I18N` table in `app.js`. Repository names, the Pixel Pomo
